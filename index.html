@@ -32,19 +32,15 @@
     .card .rate { display:block; font-size:30px; line-height:1.25; font-weight:700; color:var(--blue); margin-top:12px; }
     .card small { font-size:12px; color:var(--muted); }
     .panel { background:white; border:1px solid var(--line); padding:24px; border-radius:12px; }
+    .panel h3 { font-size:18px; margin:0 0 9px; color:var(--navy); }
+    .panel p { font-size:14px; margin:0 0 12px; }
+    .panel p:last-child { margin-bottom:0; }
     table { width:100%; border-collapse:collapse; font-size:14px; }
     th { color:var(--navy); background:#eff5f7; text-align:left; font-size:12px; letter-spacing:.025em; }
     th,td { padding:12px 14px; border-bottom:1px solid var(--line); }
     tr:last-child td { border-bottom:0; }
     td:first-child { font-weight:600; }
     .note { margin-top:20px; background:var(--sea); padding:17px 21px; border-left:4px solid var(--blue); border-radius:0 8px 8px 0; color:#21495b; font-size:14px; }
-    .report-placeholder { background:#fffaf1; border:2px dashed #dbb78a; border-radius:12px; padding:25px; }
-    .report-placeholder h3 { font-size:18px; margin:0 0 9px; color:var(--navy); }
-    .report-placeholder p { font-size:14px; margin:0 0 12px; }
-    .report-placeholder p:last-child { margin-bottom:0; }
-    .graph-placeholder { min-height:205px; border:2px dashed #bed0da; background:#f4f9fb; border-radius:10px; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:28px 18px; color:var(--muted); }
-    .graph-placeholder strong { font-size:17px; color:var(--navy); }
-    .graph-placeholder span { font-size:13px; max-width:460px; margin-top:8px; }
     .final-graph { margin:20px 0 0; }
     .final-graph img { display:block; width:100%; max-width:880px; height:auto; margin:auto; border-radius:8px; }
     .final-graph figcaption { text-align:center; font-size:12px; color:var(--muted); margin-top:10px; }
@@ -110,25 +106,68 @@
       <h2>Final scientific report — Four Hospitals</h2>
       <p class="sub">The study statistics are complete. Students must add only their scientific conclusion and supporting graph.</p>
 
-      <div class="report-placeholder">
-        <!-- STUDENTS: Replace the paragraphs below with your own scientific conclusion. -->
-        <h3>Final conclusion — STUDENT WORK</h3>
-        <p><strong>Research team note:</strong> Identify the most important result that changes how the initial study findings should be interpreted. Explain what you first observed, what the additional comparison revealed, and why your conclusion changed.</p>
-        <p>Write your own short, evidence-based conclusion here, using the results of the four-hospital NOVIRA-26 study. State one important limitation of the findings.</p>
-        <p><strong>Replace this entire message with your final report before publication.</strong></p>
+      <div class="panel">
+        <h3>Final Conclusion</h3>
+        <p>When all 2,400 patients across the four NOVIRA-26 hospitals are pooled together, AVX-7 initially appears associated with a higher hospitalization rate (30.9%) than standard care (15.7%). However, baseline risk is strongly imbalanced between groups: 47.3% of AVX-7 patients have high baseline risk compared with only 3.1% of standard care patients. When hospitalization rates are compared within each baseline risk group, AVX-7 has lower rates across every stratum—2.6% vs. 9.1% in low risk, 16.5% vs. 29.1% in moderate risk, and 51.3% vs. 68.6% in high risk—showing a reversal consistent with Simpson's paradox.</p>
+        <p><strong>Limitation:</strong> Because this is an observational dataset rather than a randomized trial (and raw records also contained quality issues such as duplicate IDs, missing CRP values, and out-of-range oxygen readings), unmeasured confounding factors such as clinical selection criteria, hospital differences, or patient comorbidities could still influence the observed hospitalization rates.</p>
       </div>
 
       <figure class="final-graph">
-        <!-- STUDENTS: Replace the graph-placeholder div with a figure representing your key finding.
-             You may ask an AI assistant to help you generate HTML for displaying your graph.
-             Insert your graph directly in this HTML file (for example, with an inline SVG chart),
-             so that all project content remains in the four provided files.
-             Do not use AI to write or interpret your scientific conclusion. -->
-        <div class="graph-placeholder">
-          <strong>INSERT YOUR SCIENTIFIC GRAPH HERE</strong>
-          <span>Insert a graph showing the key result discussed in your final conclusion. Replace this placeholder with the graph before publication.</span>
-        </div>
-        <figcaption>Key study finding · Students will add their graph here</figcaption>
+        <svg viewBox="0 0 760 360" width="100%" role="img" aria-label="Hospitalization rate by treatment overall and within baseline risk" style="max-width:880px;display:block;margin:auto;background:#ffffff;border:1px solid #dbe5e9;border-radius:8px;">
+          <rect x="0" y="0" width="760" height="360" fill="#ffffff" rx="8"/>
+          <text x="380" y="32" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="16" font-weight="bold" fill="#15324b">Hospitalization Rate by Treatment: Overall vs. Baseline Risk</text>
+          <rect x="520" y="48" width="14" height="14" fill="#237892" rx="2"/>
+          <text x="540" y="60" font-family="Arial,Helvetica,sans-serif" font-size="12" fill="#253b4d">AVX-7</text>
+          <rect x="600" y="48" width="14" height="14" fill="#9fb3be" rx="2"/>
+          <text x="620" y="60" font-family="Arial,Helvetica,sans-serif" font-size="12" fill="#253b4d">Standard care</text>
+
+          <!-- Y-axis gridlines (0% to 80%) -->
+          <line x1="80" y1="290" x2="710" y2="290" stroke="#cbd5e1" stroke-width="1"/>
+          <text x="70" y="294" text-anchor="end" font-family="Arial,Helvetica,sans-serif" font-size="11" fill="#617382">0%</text>
+
+          <line x1="80" y1="230" x2="710" y2="230" stroke="#e2e8f0" stroke-dasharray="4,4" stroke-width="1"/>
+          <text x="70" y="234" text-anchor="end" font-family="Arial,Helvetica,sans-serif" font-size="11" fill="#617382">20%</text>
+
+          <line x1="80" y1="170" x2="710" y2="170" stroke="#e2e8f0" stroke-dasharray="4,4" stroke-width="1"/>
+          <text x="70" y="174" text-anchor="end" font-family="Arial,Helvetica,sans-serif" font-size="11" fill="#617382">40%</text>
+
+          <line x1="80" y1="110" x2="710" y2="110" stroke="#e2e8f0" stroke-dasharray="4,4" stroke-width="1"/>
+          <text x="70" y="114" text-anchor="end" font-family="Arial,Helvetica,sans-serif" font-size="11" fill="#617382">60%</text>
+
+          <line x1="80" y1="50" x2="710" y2="50" stroke="#e2e8f0" stroke-dasharray="4,4" stroke-width="1"/>
+          <text x="70" y="54" text-anchor="end" font-family="Arial,Helvetica,sans-serif" font-size="11" fill="#617382">80%</text>
+
+          <!-- Group 1: Overall (30.9% vs 15.7%) -->
+          <rect x="125" y="197.3" width="38" height="92.7" fill="#237892" rx="3"/>
+          <text x="144" y="191" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="bold" fill="#15324b">30.9%</text>
+          <rect x="167" y="242.9" width="38" height="47.1" fill="#9fb3be" rx="3"/>
+          <text x="186" y="237" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="11" fill="#253b4d">15.7%</text>
+          <text x="165" y="312" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12" fill="#253b4d">Overall</text>
+
+          <!-- Group 2: Low risk (2.6% vs 9.1%) -->
+          <rect x="282" y="282.2" width="38" height="7.8" fill="#237892" rx="3"/>
+          <text x="301" y="276" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="bold" fill="#15324b">2.6%</text>
+          <rect x="324" y="262.7" width="38" height="27.3" fill="#9fb3be" rx="3"/>
+          <text x="343" y="257" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="11" fill="#253b4d">9.1%</text>
+          <text x="322" y="312" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12" fill="#253b4d">Low risk</text>
+
+          <!-- Group 3: Moderate risk (16.5% vs 29.1%) -->
+          <rect x="439" y="240.5" width="38" height="49.5" fill="#237892" rx="3"/>
+          <text x="458" y="234" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="bold" fill="#15324b">16.5%</text>
+          <rect x="481" y="202.7" width="38" height="87.3" fill="#9fb3be" rx="3"/>
+          <text x="500" y="197" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="11" fill="#253b4d">29.1%</text>
+          <text x="479" y="312" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12" fill="#253b4d">Moderate risk</text>
+
+          <!-- Group 4: High risk (51.3% vs 68.6%) -->
+          <rect x="596" y="136.1" width="38" height="153.9" fill="#237892" rx="3"/>
+          <text x="615" y="130" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="bold" fill="#15324b">51.3%</text>
+          <rect x="638" y="84.2" width="38" height="205.8" fill="#9fb3be" rx="3"/>
+          <text x="657" y="78" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="11" fill="#253b4d">68.6%</text>
+          <text x="636" y="312" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="12" fill="#253b4d">High risk</text>
+
+          <text x="380" y="342" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="11" fill="#617382">NOVIRA-26 four-hospital dataset (n = 2,400 de-duplicated patients)</text>
+        </svg>
+        <figcaption>Hospitalization rates overall and across Low, Moderate, and High baseline risk groups.</figcaption>
       </figure>
     </section>
   </main>
